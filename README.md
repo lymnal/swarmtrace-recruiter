@@ -6,56 +6,17 @@
 
 I built the investigator workbench for a three-person team at the [AI Swarm Dynamics Hackathon](https://swarmchasing.com/logistics/). The workbench brings chat, tool output, and resulting artifacts into one timeline so a reviewer can see which parts of an agent's account are supported by evidence.
 
-## Walk through a fictional case
+## Replay the fictional case
 
-An agent repeats the wrong pickup time for a book donation. A second agent checks the calendar and posts a correction. One agent acknowledges the correction, and another artifact remains stale. Open the evidence in order and decide what you can actually confirm.
+From a fresh checkout, run one command with Python 3.8 or newer. It uses only the standard library.
 
-<details>
-<summary><strong>09:02 · The wrong time spreads</strong></summary>
-
-**Synthetic chat · E01**
-
-> Schedule agent: Book pickup is at 4:00 p.m.
->
-> Board agent: I’ll put 4:00 p.m. on the volunteer board.
-
-This records a claim and an intent to update the board. To establish the board’s state, check the board itself.
-
-</details>
-
-<details>
-<summary><strong>09:05 · A tool check turns up the correct time</strong></summary>
-
-**Synthetic calendar response · E02**
-
-```text
-Event: Book donation pickup
-Confirmed time: 3:00 p.m.
+```sh
+python3 replay.py
 ```
 
-**Synthetic chat · E03**
+Five records trace a disputed pickup time from chat to the calendar and two artifact snapshots. Each finding lists its evidence IDs. The board shows a correction, and the printed handout still shows the old time. A reply in chat establishes what an agent promised. The snapshots establish what actually changed.
 
-> Calendar agent: The calendar says 3:00 p.m. Please update the volunteer board and the print handout.
->
-> Board agent: Got it. I’ll update both.
-
-The calendar response supports the correction. The reply establishes acknowledgment and a plan.
-
-</details>
-
-<details>
-<summary><strong>09:09 · Only one artifact confirms the correction</strong></summary>
-
-**Synthetic artifact snapshots · E04 and E05**
-
-| Artifact | Before | At 09:09 | Review status |
-| --- | --- | --- | --- |
-| Volunteer board | 4:00 p.m. | 3:00 p.m. | Correction observed |
-| Print handout | 4:00 p.m. | 4:00 p.m. | Still stale at last check |
-
-The snapshots support a partial correction. They leave open whether anyone saw either version of the handout.
-
-</details>
+To challenge the result, edit only E05’s `after` time in `fixtures/pickup.json` from `16:00` to `15:00` and run the command again. Only the handout verdict changes. Use `python3 replay.py --write-page` to refresh the static timeline from the same evidence. Open `index.html` directly to review it offline. Run `python3 -m unittest` to check that the committed page matches the fixture and that the counterfactual changes one finding.
 
 All records, messages, timestamps, and artifacts in this repository were created for this demonstration. The example demonstrates my workbench design. The research project used the [AI Village dataset from AI Digest](https://huggingface.co/datasets/aidigestorg/ai-village).
 
