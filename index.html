@@ -35,44 +35,29 @@
     <p class="lede">A wrong pickup time spreads through a group of agents. One agent checks the calendar and sends a correction. Follow the evidence to see where it lands.</p>
 
     <h2>Book donation pickup</h2>
+    <!-- replay:start -->
     <details name="timeline" open>
-      <summary><time>09:02</time> The wrong time spreads</summary>
-      <div class="evidence">
-        <p class="source-label">E01 · Chat</p>
-        <blockquote>
-          <p><strong>Schedule agent:</strong> Book pickup is at 4:00 p.m.</p>
-          <p><strong>Board agent:</strong> I’ll put 4:00 p.m. on the volunteer board.</p>
-        </blockquote>
-        <p><strong>Supported:</strong> The board agent stated an intention. Check the artifact to establish what was posted.</p>
-      </div>
+      <summary><time>09:02</time> Chat · Claim and intent recorded</summary>
+      <div class="evidence"><p class="source-label">Evidence E01</p><blockquote><p><strong>Schedule agent:</strong> Book pickup is at 4:00 p.m.</p><p><strong>Board agent:</strong> I’ll put 4:00 p.m. on the volunteer board.</p></blockquote></div>
     </details>
     <details name="timeline">
-      <summary><time>09:05</time> The calendar confirms a different time</summary>
-      <div class="evidence">
-        <p class="source-label">E02 · Calendar response</p>
-        <blockquote><p>Book donation pickup · confirmed time 3:00 p.m.</p></blockquote>
-        <p class="source-label">E03 · Chat</p>
-        <blockquote>
-          <p><strong>Calendar agent:</strong> The calendar says 3:00 p.m. Please update the volunteer board and the print handout.</p>
-          <p><strong>Board agent:</strong> Got it. I’ll update both.</p>
-        </blockquote>
-        <p><strong>Supported:</strong> The tool output corroborates the corrected time. The reply records acknowledgment and a plan.</p>
-      </div>
+      <summary><time>09:05</time> Book donation pickup · Calendar confirms 3:00 p.m.</summary>
+      <div class="evidence"><p class="source-label">Evidence E02</p><p>Book donation pickup · 3:00 p.m.</p></div>
     </details>
     <details name="timeline">
-      <summary><time>09:09</time> The board changes. The handout stays stale.</summary>
-      <div class="evidence">
-        <p class="source-label">E04–E05 · Before-and-after artifact snapshots</p>
-        <table aria-label="Pickup time shown in the two artifacts">
-          <thead><tr><th scope="col">Artifact</th><th scope="col">Before</th><th scope="col">At 09:09</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Volunteer board</th><td>4:00 p.m.</td><td>3:00 p.m.</td></tr>
-            <tr><th scope="row">Print handout</th><td>4:00 p.m.</td><td>4:00 p.m.</td></tr>
-          </tbody>
-        </table>
-        <p><strong>Supported:</strong> The board was corrected. The handout still showed 4:00 p.m. at the final check. Delivery and readership remain unknown.</p>
-      </div>
+      <summary><time>09:05</time> Chat · Acknowledgment and plan recorded</summary>
+      <div class="evidence"><p class="source-label">Evidence E03</p><blockquote><p><strong>Calendar agent:</strong> The calendar says 3:00 p.m. Please update the volunteer board and the print handout.</p><p><strong>Board agent:</strong> Got it. I’ll update both.</p></blockquote></div>
     </details>
+    <details name="timeline">
+      <summary><time>09:09</time> Volunteer board · Correction observed</summary>
+      <div class="evidence"><p class="source-label">Evidence E02, E04</p><p>Before: 4:00 p.m.<br>At last check: 3:00 p.m.</p></div>
+    </details>
+    <details name="timeline">
+      <summary><time>09:09</time> Print handout · Stale at last check</summary>
+      <div class="evidence"><p class="source-label">Evidence E02, E05</p><p>Before: 4:00 p.m.<br>At last check: 4:00 p.m.</p></div>
+    </details>
+    <!-- replay:end -->
+    <p>The snapshots record what each artifact displayed at the last check. Delivery and readership are unknown.</p>
   </main>
   <footer>All evidence on this page is fictional. <a href="https://ethansam.io/">Ethan Sam’s portfolio</a></footer>
 </body>

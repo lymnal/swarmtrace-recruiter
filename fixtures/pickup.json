@@ -1,0 +1,7 @@
+[
+  {"id":"E01","at":"09:02","kind":"claim","messages":[["Schedule agent","Book pickup is at 4:00 p.m."],["Board agent","I’ll put 4:00 p.m. on the volunteer board."]]},
+  {"id":"E02","at":"09:05","kind":"calendar","event":"Book donation pickup","confirmed":"15:00"},
+  {"id":"E03","at":"09:05","kind":"acknowledgment","messages":[["Calendar agent","The calendar says 3:00 p.m. Please update the volunteer board and the print handout."],["Board agent","Got it. I’ll update both."]]},
+  {"id":"E04","at":"09:09","kind":"snapshot","artifact":"Volunteer board","before":"16:00","after":"15:00"},
+  {"id":"E05","at":"09:09","kind":"snapshot","artifact":"Print handout","before":"16:00","after":"16:00"}
+]
